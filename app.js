@@ -2,6 +2,7 @@
 const WORKOUT_SECONDS = 20*60; // 20 minutes
 const COUNTDOWN_SECONDS = 3;
 const CUSTOM_SOUND_CHANCE = 0.2;
+const MIN_LAP_SECONDS = 1;
 
 const CUSTOM_SOUNDS = {
   beep: "sounds/custom-beep.m4a",
@@ -370,7 +371,9 @@ function recordLap() {
   }
 
   const lapTime =
+  if (lapTime < MIN_LAP_SECONDS) return;
     (now - lastLapTime) / 1000;
+    
 
   laps.push({
     lap: laps.length + 1,
