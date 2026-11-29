@@ -210,3 +210,27 @@ html, body {
 #workout-screen {
   min-height: 0;
 }
+
+
+.delete-workout-button {
+  display: block;
+  width: 100%;
+  margin-top: 16px;
+  padding: 12px;
+  background: transparent;
+  color: #ff6666;
+  border: 1px solid #ff6666;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: bold;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.delete-workout-button:active {
+  background: #552222;
+}
+
+.delete-workout-button:disabled {
+  opacity: 0.5;
+}

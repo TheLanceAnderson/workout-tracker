@@ -120,3 +120,18 @@ async function getPersonalBest() {
     ? Math.max(...completed.map(workout => workout.totalLaps))
     : null;
 }
+
+
+async function deleteWorkout(id) {
+  const db = await openDatabase();
+
+  return new Promise((resolve, reject) => {
+    const transaction = db.transaction("workouts", "readwrite");
+
+    transaction.objectStore("workouts").delete(id);
+
+    transaction.oncomplete = () => resolve();
+    transaction.onerror = () => reject(transaction.error);
+    transaction.onabort = () => reject(transaction.error);
+  });
+}

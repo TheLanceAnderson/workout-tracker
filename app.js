@@ -372,7 +372,7 @@ function recordLap() {
 
   const lapTime = (now - lastLapTime) / 1000;
 
-    if (lapTime < MIN_LAP_SECONDS) return;
+  if (lapTime < MIN_LAP_SECONDS) return;
 
   laps.push({
     lap: laps.length + 1,
@@ -653,7 +653,43 @@ function renderHistory(workouts) {
       }
     }
 
-    card.append(summary, meta, lapDetails);
+    // DELETE WORKOUT BUTTON
+
+    const deleteButton = document.createElement("button");
+
+    deleteButton.className = "delete-workout-button";
+    deleteButton.textContent = "DELETE WORKOUT";
+
+    deleteButton.addEventListener("click", async () => {
+      const confirmed = confirm(
+        `Delete this workout from ${formatWorkoutDate(workout.date)} ` +
+        `with ${workout.totalLaps} laps?\n\n` +
+        `This cannot be undone.`
+      );
+
+      if (!confirmed) return;
+
+      deleteButton.disabled = true;
+
+      try {
+        await deleteWorkout(workout.id);
+      } catch (error) {
+        console.error("Could not delete workout:", error);
+        alert("Could not delete this workout. Please try again.");
+        deleteButton.disabled = false;
+        return;
+      }
+
+      try {
+        await loadWorkoutStats();
+        await showHistory();
+      } catch (error) {
+        console.error("Could not refresh history:", error);
+        alert("Workout deleted, but the display could not refresh. Reload the app.");
+      }
+    });
+
+    card.append(summary, meta, lapDetails, deleteButton);
     historyList.appendChild(card);
   }
 }
