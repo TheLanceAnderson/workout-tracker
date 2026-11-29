@@ -370,10 +370,9 @@ function recordLap() {
     return;
   }
 
-  const lapTime =
-  if (lapTime < MIN_LAP_SECONDS) return;
-    (now - lastLapTime) / 1000;
-    
+  const lapTime = (now - lastLapTime) / 1000;
+
+    if (lapTime < MIN_LAP_SECONDS) return;
 
   laps.push({
     lap: laps.length + 1,
